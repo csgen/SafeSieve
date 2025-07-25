@@ -37,7 +37,7 @@ python experiments/run_mmlu.py --use_llm_similarity --optimized_spatial
 
 The above code verifies the experimental results of the `mmlu` dataset.
 
-If you want to try on heteeogeneous setting, please add ```--heterogeneous_llms```.
+If you want to try on heterogeneous setting, please add ```--heterogeneous_llms```.
 
 ```bash
 python experiments/run_mmlu.py --use_llm_similarity --optimized_spatial --heterogeneous_llms
