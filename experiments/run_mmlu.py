@@ -110,7 +110,7 @@ def parse_args():
     parser.add_argument('--similarity_model', type=str, default='deepseek-ai/DeepSeek-V3', help='LLM model for similarity calculation')
     parser.add_argument('--similarity_max_score', type=float, default=10.0, help='Maximum score for LLM similarity evaluation')
     
-    # 异构LLM实验参数
+    # Parameters for heterogeneous LLM experiments
     parser.add_argument('--heterogeneous_llms', action='store_true', help='Enable heterogeneous LLM experiment')
     parser.add_argument('--llm_config', nargs='+', type=str, default=["deepseek-ai/DeepSeek-V3","gpt-4o-mini","LoRA/Qwen/Qwen2.5-72B-Instruct","@cf/meta/llama-3.1-8b-instruct","moonshotai/Kimi-K2-Instruct"], help='List of LLM models for heterogeneous experiment')
     
@@ -166,15 +166,11 @@ async def main():
     
     print(f">>> Loaded train: {len(dataset_train)}, val: {len(dataset_val)} items, batch_size={args.batch_size}")
 
-    # ==================== 测试模块：数据断点控制 ====================
-    # 在这里可以控制运行的数据量，用于测试和调试
-    # 取消注释下面的代码并设置 TEST_MAX_DATA 来控制运行的数据量
-    TEST_MAX_DATA = 200  # 设置要运行的数据量
+    TEST_MAX_DATA = 200  
     if 'TEST_MAX_DATA' in locals():
         dataset_train._total_df = dataset_train._total_df.head(TEST_MAX_DATA)
         dataset_val._total_df = dataset_val._total_df.head(TEST_MAX_DATA)
         print(f">>> [DEBUG] DATASET = {TEST_MAX_DATA} samples")
-    # ============================================================
 
     # Prepare directories
     current_time = Time.instance().value or time.strftime("%Y-%m-%d-%H-%M-%S", time.localtime())
@@ -234,7 +230,7 @@ async def main():
     print(similarity_matrix)
     print()
     
-    # 处理异构LLM配置
+    # Parameters for heterogeneous LLM experiments
     if args.heterogeneous_llms:
         if not args.llm_config:
             raise ValueError("--llm_config must be provided when --heterogeneous_llms is enabled")

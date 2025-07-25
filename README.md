@@ -2,7 +2,7 @@
 
 ## Overview
 
-![1727697173615](image/README/1727697173615.png)
+![pipeline](pipeline.jpg)
 
 SafeSieve is an economical, simple, and robust multi-agent communication framework, which can seamlessly integrate into mainstream multi-agent systems and prunes redundant or even malicious communication messages.
 
@@ -32,13 +32,19 @@ Download MMLU, HumanEval and SVAMP datasets from MMLU, HumanEval and SVAMP. And 
 ### Run SafeSieve on MMLU by running the following scripts
 
 ```bash
-python experiments/run_mmlu.py --optimized_spatial
+python experiments/run_mmlu.py --use_llm_similarity --optimized_spatial 
 ```
 
 The above code verifies the experimental results of the `mmlu` dataset.
+
+If you want to try on heteeogeneous setting, please add ```--heterogeneous_llms```.
+
+```bash
+python experiments/run_mmlu.py --use_llm_similarity --optimized_spatial --heterogeneous_llms
+```
 
 We also provide experimental code for other datasets and topologies.You can refer to `experiments/run_humaneval.py` and `experiments/run_svamp.py`.
 
 ## Acknowledgement
 
-This code refers to [GPTSwarm](https://github.com/metauto-ai/GPTSwarm).
+This code refers to [GPTSwarm](https://github.com/metauto-ai/GPTSwarm) and [AgentPrune](https://github.com/yanweiyue/AgentPrune.git).

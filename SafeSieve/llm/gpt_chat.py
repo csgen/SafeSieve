@@ -13,8 +13,8 @@ from SafeSieve.llm.llm_registry import LLMRegistry
 
 # Configurable parameters (it is recommended to also support loading from .env)
 
-API_KEY = 'sk-TwBC6pDUlhZZ4IDQGnr8mVjy8OUUoBpe7ky5inkHM3xjXWM1'
-API_URL = 'https://api2.aigcbest.top/v1/chat/completions'
+API_KEY = ''
+API_URL = ''
 
 # Debug Switch - Set to True to view detailed API requests and responses
 DEBUG_API = os.getenv('DEBUG_API', 'False').lower() == 'true'
